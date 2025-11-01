@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CV Multi Sena Sarana Fire Protection</title>
+
+  <!-- CSS utama -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- CSS WhatsApp (pastikan file ini ada dan berisi class .wa-popup.show) -->
+  <link rel="stylesheet" href="css/whatsapp.css">
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header>
+    <h1>CV Multi Sena Sarana Fire Protection</h1>
+    <p>Solusi Keselamatan Kebakaran Terpercaya Sejak 2010</p>
+  </header>
+
+  <nav class="navbar">
+    <div class="logo">MSS Fire Protection</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Beranda</a></li>
+      <li><a href="about.html">Tentang</a></li>
+      <li><a href="contact.html" class="active">Kontak</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <h2>Hubungi Kami</h2>
+    <p>Kami siap membantu kebutuhan Anda terkait sistem proteksi kebakaran.</p>
+  </section>
+
+  <!-- Informasi kontak -->
+  <section id="kontak-info">
+    <h2>Informasi Kontak</h2>
+    <div class="service-grid">
+      <div class="service-card">
+        <h3>Telepon</h3>
+        <p>Teddy: <strong>0812-9488-4556</strong></p>
+      </div>
+      <div class="service-card">
+        <h3>Email</h3>
+        <p><a href="mailto:adepinsena@gmail.com">depinsena@gmail.com</a></p>
+      </div>
+      <div class="service-card">
+        <h3>Alamat</h3>
+        <p>Jl. Kamp. Cilangkap, Kel. Cilangkap,<br>Kec. Tapos, Kota Depok, Jawa Barat</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lokasi -->
+  <section class="map">
+    <h2>Lokasi Kami</h2>
+    <div class="map-container">
+      <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d721.4067129888366!2d106.8587837016316!3d-6.43032787345744!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69eb007c3aef17%3A0xe87dd2e59e03804a!2sRefil%20apar%20terdekat(sudut%20rindang)!5e0!3m2!1sen!2sid!4v1761821119458!5m2!1sen!2sid" 
+        width="600" 
+        height="450" 
+        style="border:0;" 
+        allowfullscreen="" 
+        loading="lazy" 
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </section>
+
+  <!-- Tombol WhatsApp melayang (anchor supaya buka WA) -->
+  <a id="waButton" class="whatsapp-float" href="https://wa.me/6281294884556" target="_blank" rel="noopener noreferrer" aria-label="Chat via WhatsApp">
+    <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp">
+  </a>
+
+  <!-- Popup sapaan dengan tombol Chat Sekarang + close -->
+  <div id="waPopup" class="wa-popup" role="dialog" aria-hidden="true" aria-label="WhatsApp popup">
+    <div class="wa-popup-inner">
+      <p>Hai! Ada yang bisa kami bantu? 😊</p>
+      <div class="wa-popup-actions">
+        <a class="wa-chat-btn" href="https://wa.me/6281294884556" target="_blank" rel="noopener noreferrer">💬 Chat Sekarang</a>
+        <button type="button" class="wa-close" aria-label="Tutup popup">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 CV Multi Sena Sarana Fire Protection. All rights reserved.</p>
+  </footer>
+
+  <!-- Script utama (jika ada) -->
+  <script src="js/script.js"></script>
+
+  <!-- Script popup WA (perbaikan) -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const waBtn = document.getElementById('waButton');
+      const waPopup = document.getElementById('waPopup');
+      const waClose = waPopup ? waPopup.querySelector('.wa-close') : null;
+      const AUTO_SHOW_MS = 1500;
+      const AUTO_HIDE_MS = 6000;
+      let hideTimer = null;
+
+      if (!waBtn || !waPopup) return;
+
+      function showPopup() {
+        waPopup.classList.add('show');       // pastikan .show di CSS menampilkan popup
+        waPopup.setAttribute('aria-hidden','false');
+        if (hideTimer) clearTimeout(hideTimer);
+        hideTimer = setTimeout(hidePopup, AUTO_HIDE_MS);
+      }
+
+      function hidePopup() {
+        waPopup.classList.remove('show');
+        waPopup.setAttribute('aria-hidden','true');
+        if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; }
+      }
+
+      // Auto show once on load
+      setTimeout(showPopup, AUTO_SHOW_MS);
+
+      // Toggle popup when floating button clicked
+      waBtn.addEventListener('click', (e) => {
+        // popup toggle while still allowing link to open in new tab
+        if (waPopup.classList.contains('show')) {
+          hidePopup();
+        } else {
+          showPopup();
+        }
+        // do not prevent default — link opens in new tab because target="_blank"
+      });
+
+      // Close button inside popup
+      if (waClose) {
+        waClose.addEventListener('click', (e) => {
+          e.preventDefault();
+          hidePopup();
+        });
+      }
+
+      // Clicking outside popup closes it (optional)
+      document.addEventListener('click', (e) => {
+        const target = e.target;
+        if (!waPopup.contains(target) && !waBtn.contains(target) && waPopup.classList.contains('show')) {
+          hidePopup();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
